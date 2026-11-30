@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using LOGICA.Data;
-using LOGICA.DTOs;
+using LOGICA.DTOs.Transfers;
 using LOGICA.Exceptions;
 using LOGICA.Models;
 using Microsoft.EntityFrameworkCore;

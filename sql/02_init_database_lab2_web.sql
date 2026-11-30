@@ -125,6 +125,8 @@ CREATE TABLE dbo.Bookings
     -- Soft-Delete
     IsDeleted           BIT NOT NULL CONSTRAINT DF_Bookings_IsDeleted DEFAULT (0),
     CancellationReason  NVARCHAR(300) NULL,
+    DeletedAtUtc        DATETIME2(7) NULL,
+    DeletedBy           NVARCHAR(100) NULL,
 
     -- Concurrencia Optimista
     RowVersion          ROWVERSION NOT NULL,

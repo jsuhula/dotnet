@@ -1,5 +1,8 @@
 using LOGICA.Data;
-using LOGICA.DTOs;
+using LOGICA.DTOs.Common;
+using LOGICA.DTOs.Deposits;
+using LOGICA.DTOs.Statements;
+using LOGICA.DTOs.Wallets;
 using LOGICA.Exceptions;
 using LOGICA.Models;
 using Microsoft.EntityFrameworkCore;

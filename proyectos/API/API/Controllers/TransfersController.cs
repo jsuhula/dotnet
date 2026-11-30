@@ -1,5 +1,5 @@
 using FluentValidation;
-using LOGICA.DTOs;
+using LOGICA.DTOs.Transfers;
 using LOGICA.Services;
 using Microsoft.AspNetCore.Mvc;
 

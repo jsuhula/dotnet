@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
     <ProjectReference Include="..\LOGICA\LOGICA.csproj" />
@@ -15,6 +15,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>496eafad-d3e8-49f5-b447-7cdd93cfeea0</UserSecretsId>
   </PropertyGroup>
 
 </Project>

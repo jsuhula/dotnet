@@ -1,4 +1,6 @@
-using LOGICA.DTOs;
+using LOGICA.DTOs.Audit;
+using LOGICA.DTOs.Bookings;
+using LOGICA.DTOs.Resources;
 using LOGICA.Interceptors;
 using LOGICA.Services;
 using Microsoft.AspNetCore.Mvc;

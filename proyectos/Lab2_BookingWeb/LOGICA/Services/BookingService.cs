@@ -1,5 +1,8 @@
 using LOGICA.Data;
-using LOGICA.DTOs;
+using LOGICA.DTOs.Audit;
+using LOGICA.DTOs.Bookings;
+using LOGICA.DTOs.Categories;
+using LOGICA.DTOs.Resources;
 using LOGICA.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;

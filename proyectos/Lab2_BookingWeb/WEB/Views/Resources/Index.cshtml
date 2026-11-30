@@ -1,7 +1,7 @@
-@model List<LOGICA.DTOs.ResourceItemDto>
+@model List<LOGICA.DTOs.Resources.ResourceItemDto>
 @{
     ViewData["Title"] = "Catálogo de Recursos Compartidos";
-    var categories = ViewBag.Categories as List<LOGICA.DTOs.CategoryDto> ?? new();
+    var categories = ViewBag.Categories as List<LOGICA.DTOs.Categories.CategoryDto> ?? new();
     int? selectedCategory = ViewBag.SelectedCategory;
     string? searchTerm = ViewBag.SearchTerm;
 }

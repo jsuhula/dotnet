@@ -5,9 +5,9 @@ Esta solución implementa una plataforma corporativa para la gestión y reserva 
 
 ---
 
-## 1. 🏛️ Arquitectura de la Solución (`WEB` + `LOGICA`)
+## 1. 🏛️ Arquitectura de la Solución (`WEB` + `LOGICA`) - 1 Archivo por Clase (Clean Senior Standard)
 
-La solución está desacoplada en dos proyectos:
+La solución está completamente modularizada respetando el principio de **un archivo por cada clase, interfaz o DTO**, agrupados por responsabilidad funcional:
 
 ```
 Lab2_BookingWeb.slnx
@@ -22,20 +22,35 @@ Lab2_BookingWeb.slnx
 │   │   ├── Bookings/CancelledAudit.cshtml# Auditoría de canceladas usando IgnoreQueryFilters()
 │   │   └── Bookings/AuditLogs.cshtml    # Visor interactivo de diffs JSON de auditoría
 │   ├── Program.cs                       # Registro de DI, Interceptor, DbContext y Cache
-│   └── appsettings.json                 # Cadena de conexión a BookingAllocationDb
+│   └── appsettings.json                 # Configuración limpia (credenciales en User Secrets)
 │
 └── LOGICA/                               # Biblioteca de Clases (Dominio, Datos y Negocio)
     ├── Data/
     │   └── BookingDbContext.cs          # DbContext con Global Query Filters y RowVersion
     ├── Models/
-    │   ├── Common/DomainInterfaces.cs   # Interfaces ISoftDeletable e IAuditableEntity
-    │   └── Entities.cs                  # Category, Resource, Booking, User, AuditLog
+    │   ├── Common/
+    │   │   ├── ISoftDeletable.cs        # Interfaz de borrado lógico
+    │   │   └── IAuditableEntity.cs      # Interfaz de auditoría automática
+    │   ├── Category.cs                  # Entidad Categoría (1 clase por archivo)
+    │   ├── Resource.cs                  # Entidad Recurso
+    │   ├── Booking.cs                   # Entidad Reserva
+    │   ├── User.cs                      # Entidad Usuario
+    │   └── AuditLog.cs                  # Entidad Log de Auditoría
     ├── Interceptors/
     │   └── AuditSaveChangesInterceptor.cs # Interceptor que genera JSON Diffs en AuditLogs
     ├── Services/
     │   └── BookingService.cs            # Lógica transaccional, detección de colisión y Cache
-    └── DTOs/
-        └── BookingDtos.cs               # DTOs y ViewModels desacoplados
+    └── DTOs/                            # DTOs modulares por característica
+        ├── Categories/
+        │   └── CategoryDto.cs
+        ├── Resources/
+        │   └── ResourceItemDto.cs
+        ├── Bookings/
+        │   ├── CreateBookingDto.cs
+        │   ├── BookingItemDto.cs
+        │   └── CancelBookingDto.cs
+        └── Audit/
+            └── AuditLogItemDto.cs
 ```
 
 ---

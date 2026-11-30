@@ -5,6 +5,57 @@ Este documento contiene la validación de tu progreso, las mejores prácticas pa
 
 ---
 
+## 🏛️ Estructura de la Solución (1 Archivo por Clase - Senior Clean Architecture)
+
+```
+API.slnx
+├── API/                                  # Proyecto Web API (Presentación)
+│   ├── Controllers/
+│   │   ├── WalletsController.cs         # Endpoints de consulta, saldo y depósito
+│   │   ├── TransfersController.cs       # Endpoint de transferencias con Idempotencia
+│   │   └── HealthController.cs          # Health check activo contra SQL Server
+│   ├── Middleware/
+│   │   └── ExceptionHandlingMiddleware.cs # RFC 7807 ProblemDetails centralizado
+│   ├── Properties/
+│   │   └── launchSettings.json          # Puertos HTTP 5294 / HTTPS 7060 con Scalar
+│   ├── Program.cs                       # Pipeline HTTP, Scalar y DI
+│   └── appsettings.json                 # Configuración limpia (sin contraseñas)
+│
+└── LOGICA/                               # Biblioteca de Clases (Dominio, Datos y Negocio)
+    ├── Data/
+    │   └── AppDbContext.cs              # DbContext con RowVersion y collation UTF8
+    ├── Models/                          # Entidades individuales (1 clase por archivo)
+    │   ├── Wallet.cs
+    │   ├── Transaction.cs
+    │   ├── LedgerEntry.cs
+    │   ├── IdempotencyKey.cs
+    │   └── User.cs
+    ├── DTOs/                            # DTOs modulares por característica
+    │   ├── Common/
+    │   │   └── PagedResult.cs
+    │   ├── Wallets/
+    │   │   └── WalletSummaryDto.cs
+    │   ├── Deposits/
+    │   │   ├── DepositRequestDto.cs
+    │   │   └── DepositResponseDto.cs
+    │   ├── Transfers/
+    │   │   ├── TransferRequestDto.cs
+    │   │   └── TransferResponseDto.cs
+    │   └── Statements/
+    │       ├── StatementQueryDto.cs
+    │       └── StatementItemDto.cs
+    ├── Validators/                      # Validadores individuales FluentValidation
+    │   ├── DepositRequestValidator.cs
+    │   └── TransferRequestValidator.cs
+    ├── Services/                        # Lógica transaccional
+    │   ├── WalletService.cs
+    │   └── TransferService.cs
+    └── Security/
+        └── CryptoHelper.cs
+```
+
+---
+
 ## 1. Diagnóstico y Validación de tu Progreso Actual
 
 Tu solución ha sido analizada y compilada exitosamente con `dotnet build` (**0 Errores, 0 Advertencias**).
