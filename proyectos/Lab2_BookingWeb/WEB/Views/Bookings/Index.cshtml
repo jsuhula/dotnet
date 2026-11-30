@@ -1,0 +1,82 @@
+@model List<LOGICA.DTOs.BookingItemDto>
+@{
+    ViewData["Title"] = "Reservas Activas y Programadas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Reservas Activas y Confirmadas</h2>
+        <p class="text-muted mb-0">Gestión de asignación sin solapamientos (Filtrado automático con <code>Global Query Filter</code>)</p>
+    </div>
+    <a asp-action="Create" class="btn btn-warning shadow-sm">
+        <i class="bi bi-plus-circle me-1"></i> Nueva Reserva
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Referencia</th>
+                    <th>Recurso Asignado</th>
+                    <th>Título / Propósito</th>
+                    <th>Horario (UTC)</th>
+                    <th>Solicitante</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">
+                            <i class="bi bi-calendar-x fs-2"></i>
+                            <p class="mb-0 mt-2">No hay reservas activas en este momento.</p>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-light text-dark border font-monospace">@item.BookingReference</span>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-primary">@item.ResourceName</div>
+                                <small class="text-muted"><i class="bi bi-tag me-1"></i>@item.ResourceCode</small>
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@item.Title</div>
+                                <small class="text-muted">@(item.Purpose ?? "Sin descripción adicional")</small>
+                            </td>
+                            <td>
+                                <div><i class="bi bi-clock me-1 text-success"></i> <strong>Inicio:</strong> @item.StartDateTimeUtc.ToString("yyyy-MM-dd HH:mm")</div>
+                                <div><i class="bi bi-clock-history me-1 text-danger"></i> <strong>Fin:</strong> @item.EndDateTimeUtc.ToString("yyyy-MM-dd HH:mm")</div>
+                            </td>
+                            <td>
+                                <div>@item.UserEmail</div>
+                                <small class="text-muted">Creado: @item.CreatedAtUtc.ToString("yyyy-MM-dd")</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">@item.Status</span>
+                            </td>
+                            <td class="text-center">
+                                <form method="post" asp-action="Cancel" onsubmit="return confirm('¿Confirma que desea cancelar esta reserva? Se aplicará borrado lógico (Soft-Delete) y se registrará en la auditoría.');">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <input type="hidden" name="reason" value="Cancelación solicitada desde la interfaz web" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm" title="Cancelar Reserva">
+                                        <i class="bi bi-x-circle me-1"></i> Cancelar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

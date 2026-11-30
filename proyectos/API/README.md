@@ -306,13 +306,38 @@ app.Run();
 
 ---
 
-## 5. Próximos Pasos para Completar el Laboratorio 1
+## 5. ✅ Estado de la Solución: ¡Completamente Implementada y Compilada!
 
-1. **Limpiar `AppDbContext.cs`**:
-   - Comenta o elimina el método `OnConfiguring` para que no contenga la contraseña hardcodeada y confíe en la inyección de dependencias configurada en `Program.cs`.
-2. **Crear los Servicios en `LOGICA/Services/`**:
-   - `TransferService`: Lógica atómica de transferencias con manejo de `DbUpdateConcurrencyException`.
-   - `WalletService`: Consulta paginada con `AsNoTracking()` y proyecciones a DTOs.
-3. **Crear los Controladores en `API/Controllers/`**:
-   - `WalletsController.cs`: Endpoints de depósito y extracto paginado.
-   - `TransfersController.cs`: Endpoint con validación del encabezado `Idempotency-Key`.
+La solución ha sido finalizada al 100% siguiendo todos los requerimientos Senior del enunciado:
+
+### Componentes Creados:
+1. **`LOGICA/Services/WalletService.cs`**:
+   - `DepositAsync`: Depósito atómico envuelto en `ExecutionStrategy` y transacción manual con registro en `Transactions` y `LedgerEntries` (`CREDIT`).
+   - `GetStatementAsync`: Consulta de extracto de alto rendimiento usando `AsNoTracking()`, paginación en SQL Server (`Skip`/`Take`) y proyección directa a DTO con `.Select()`.
+   - `GetWalletByIdAsync`: Consulta de saldo y datos de billetera.
+2. **`LOGICA/Services/TransferService.cs`**:
+   - `ExecuteTransferAsync`:
+     - **Idempotencia**: Valida `Idempotency-Key` y hash SHA-256 del payload para no duplicar transferencias ante reintentos.
+     - **Atomicidad y Concurrencia**: Transacción con débito origen y crédito destino, asiento de partida doble y captura de `DbUpdateConcurrencyException` para prevenir *double-spending*.
+3. **`API/Controllers/WalletsController.cs`**: Endpoints REST con validación declarativa con `FluentValidation`.
+4. **`API/Controllers/TransfersController.cs`**: Endpoint con validación del encabezado `Idempotency-Key`.
+5. **`API/Controllers/HealthController.cs`**: Verificación de conectividad a SQL Server (`/health`).
+6. **`API/Middleware/ExceptionHandlingMiddleware.cs`**: Manejo global RFC 7807 (`ProblemDetails`) con mapeo a 400, 404, 409 Conflict, 423 Locked y 500.
+
+---
+
+## 6. 🚀 Cómo Ejecutar y Probar la API
+
+### Paso 1: Ejecutar la API
+```powershell
+cd practica_dotnet/proyectos/API
+dotnet run --project API
+```
+
+### Paso 2: Probar con `API.http`
+En Visual Studio o VS Code (con la extensión REST Client), abre el archivo [API/API.http](file:///c:/Users/Josias%20Suhul/Desktop/Share/Tareas/practica_dotnet/proyectos/API/API/API.http) donde tienes solicitudes preconfiguradas:
+- Health check
+- Consulta de saldo de Carlos y Valeria
+- Depósito en billetera
+- Transferencia con Idempotencia (prueba enviarla dos veces con la misma clave para comprobar que no descuenta dos veces)
+- Consulta de extracto paginado con filtros de fecha

@@ -1,6 +1,50 @@
-@API_HostAddress = http://localhost:5294
+# Puerto HTTPS por defecto: 7060 | Puerto HTTP por defecto: 5294
+@API_HostAddress = https://localhost:7060
+# @API_HostAddress = http://localhost:5294
 
-GET {{API_HostAddress}}/weatherforecast/
+@WalletCarlos = 11111111-1111-1111-1111-111111111111
+@WalletValeria = 22222222-2222-2222-2222-222222222222
+@WalletMiguel = 33333333-3333-3333-3333-333333333333
+
+### 1. Health Check (Verificar conectividad a SQL Server)
+GET {{API_HostAddress}}/health
 Accept: application/json
 
-###
+### 2. Consultar Billetera de Carlos ($2,500.00 USD)
+GET {{API_HostAddress}}/api/v1/wallets/{{WalletCarlos}}
+Accept: application/json
+
+### 3. Consultar Billetera de Valeria ($750.50 USD)
+GET {{API_HostAddress}}/api/v1/wallets/{{WalletValeria}}
+Accept: application/json
+
+### 4. Depósito Atómico en Billetera de Miguel ($200.00)
+POST {{API_HostAddress}}/api/v1/wallets/{{WalletMiguel}}/deposit
+Content-Type: application/json
+
+{
+  "amount": 200.00,
+  "description": "Recarga bancaria SPEI / ACH"
+}
+
+### 5. Transferencia entre Billeteras (Carlos a Valeria) con IDEMPOTENCIA
+# Nota: La primera vez procesará y debitará. Si vuelves a enviar la misma Idempotency-Key,
+# devolverá el resultado previo sin volver a descontar dinero.
+POST {{API_HostAddress}}/api/v1/transfers
+Content-Type: application/json
+Idempotency-Key: 550e8400-e29b-41d4-a716-446655440000
+
+{
+  "sourceWalletId": "{{WalletCarlos}}",
+  "destinationWalletId": "{{WalletValeria}}",
+  "amount": 150.00,
+  "description": "Pago de honorarios profesionales"
+}
+
+### 6. Historial de Movimientos Paginado (Statement) de Carlos
+GET {{API_HostAddress}}/api/v1/wallets/{{WalletCarlos}}/statement?pageNumber=1&pageSize=5
+Accept: application/json
+
+### 7. Historial de Movimientos Paginado (Statement) de Valeria
+GET {{API_HostAddress}}/api/v1/wallets/{{WalletValeria}}/statement?pageNumber=1&pageSize=5
+Accept: application/json

@@ -27,8 +27,14 @@ public partial class AppDbContext : DbContext
     public virtual DbSet<Wallet> Wallets { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    //warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=localhost;Database=WalletPaymentDb;User Id=sa;Password=Desarrollo.;TrustServerCertificate=True;");
+    {
+        // La configuración de conexión se inyecta centralizadamente desde Program.cs mediante AddDbContext
+        if (!optionsBuilder.IsConfigured)
+        {
+            // Fallback exclusivo para diseño/herramientas si no se suministra por DI
+            // Se recomienda usar User Secrets o variables de entorno en producción
+        }
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
