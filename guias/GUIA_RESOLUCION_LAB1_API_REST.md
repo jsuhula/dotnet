@@ -67,6 +67,7 @@ dotnet add package Microsoft.EntityFrameworkCore.Design
 dotnet add package FluentValidation.AspNetCore
 dotnet add package Microsoft.AspNetCore.OpenApi
 
+dotnet --list-sdks
 dotnet new globaljson --sdk-version 8.0.34
 # 5. Scaffold
 dotnet tool uninstall --global dotnet-ef
