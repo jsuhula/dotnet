@@ -191,6 +191,9 @@ dotnet ef dbcontext scaffold "Server=localhost;Database=WalletPaymentDb;User Id=
   --context AppDbContext `
   --no-onconfiguring `
   --force
+
+# ONELINE
+dotnet ef dbcontext scaffold "Server=localhost;Database=WalletPaymentDb;User Id=sa;Password=Desarrollo.;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer --project LOGICA --startup-project API --output-dir Models --context-dir Data --context AppDbContext --no-onconfiguring --force
 ```
 
 > [!TIP]
