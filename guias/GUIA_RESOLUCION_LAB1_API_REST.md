@@ -66,6 +66,12 @@ cd ../API
 dotnet add package Microsoft.EntityFrameworkCore.Design
 dotnet add package FluentValidation.AspNetCore
 dotnet add package Microsoft.AspNetCore.OpenApi
+
+dotnet --list-sdks
+dotnet new globaljson --sdk-version 8.0.34
+# 5. Scaffold
+dotnet tool uninstall --global dotnet-ef
+dotnet tool install --global dotnet-ef --version 8.0.34
 ```
 
 ---
@@ -185,6 +191,9 @@ dotnet ef dbcontext scaffold "Server=localhost;Database=WalletPaymentDb;User Id=
   --context AppDbContext `
   --no-onconfiguring `
   --force
+
+# ONELINE
+dotnet ef dbcontext scaffold "Server=localhost;Database=WalletPaymentDb;User Id=sa;Password=Desarrollo.;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer --project LOGICA --startup-project API --output-dir Models --context-dir Data --context AppDbContext --no-onconfiguring --force
 ```
 
 > [!TIP]
